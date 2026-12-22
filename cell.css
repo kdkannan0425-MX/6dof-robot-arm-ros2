@@ -1,0 +1,67 @@
+*{box-sizing:border-box}body{margin:auto;max-width:1480px;padding:2vw;color:#eff8fe;background:#071822;font:16px/1.45 "Segoe UI",Arial,sans-serif;--green:#60e4c1}
+h1{font-size:clamp(20px,2.2vw,32px);margin:0 0 16px}
+h3{font-size:21px}button,summary{cursor:pointer}summary{color:var(--green);padding-top:16px}
+canvas{max-width:100%}button:focus-visible,input:focus-visible{outline:2px solid #ffe679}
+[hidden]{display:none!important}
+#lab #cell{padding:20px;background:#0c202a;border-radius:0 0 12px 12px}
+.cellHeading,.cellTools,.cellSignals>div,.cellSpeed,.cellParts{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.cellHeading h3{margin:0}.cellHeading span{font:14px Consolas,monospace;color:var(--green)}.cellIntro{margin:8px 0 16px;color:#c3d7df;max-width:940px}
+.cellGrid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(308px,1fr);gap:20px}
+.cellStage{position:relative;overflow:hidden;border-radius:9px;background:#dce6ec}#cell canvas#workcell{display:block;width:100%;height:auto;aspect-ratio:1.46;border:0}
+#cell button{font:600 14px 'Segoe UI',Arial,sans-serif;background:#193644;border:1px solid #416273;border-radius:6px;color:#f2f9fd;padding:10px 13px;cursor:pointer}
+#cell button:hover{border-color:var(--green)}#cell button:disabled{opacity:.47;cursor:default}
+#phaseCell,#cell #cellView{position:absolute;top:12px;padding:7px 11px;border-radius:6px;border:1px solid #bdd0d9;color:#102735;background:#ffffffed;font:600 14px 'Segoe UI',Arial,sans-serif}
+#phaseCell{left:12px}#cell #cellView{right:12px}
+.cellTools{justify-content:flex-start;margin:12px 0}.cellTools label{margin-left:auto;font-size:15px}
+#cell #cellPause{color:#092329;background:var(--green);border-color:var(--green)}
+#cell input{accent-color:var(--green)}.cellSpeed{flex-wrap:nowrap;font-size:15px}.cellSpeed input{flex:1;min-width:25px}
+.cellStats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.cellStats>div,.cellVision{background:#142f3a;padding:10px 12px;border-radius:7px;font-size:14px;color:#c2d7df}.cellStats b{display:block;color:white;font:600 25px Consolas,monospace}
+.cellStats>div:nth-child(2) b{color:#67edbf}.cellStats>div:last-child b{color:#ffaf8d}
+.cellVision{display:flex;align-items:center;gap:12px;margin:10px 0}.cellVision small,.cellVision span,.cellVision strong{display:block;font-size:14px}.cellVision strong{margin:3px 0}
+#cellEye{width:32%;height:auto;aspect-ratio:200/156;display:block;border:1px solid #466371;border-radius:5px}
+.cellSignals>div{padding:6px 0;border-bottom:1px solid #294753;font-size:14px}#cell output{color:#9ae6d2;font:14px Consolas,monospace}
+#cellAxes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:12px}#cellAxes span{padding:5px 7px;background:#071921;color:#91b3bf;border-radius:4px;font:13px monospace}#cellAxes b{color:white;float:right;font-weight:400}
+.cellSide h4{margin:15px 0 8px}.cellParts{gap:5px}#cell .cellParts button{flex:1;white-space:nowrap;padding:9px 6px}.cellParts button:first-child{color:#7bffc3!important}.cellParts button:nth-child(2){color:#ffa28b!important}.cellParts button:nth-child(3){color:#92c6ff!important}
+#cellNote{font-size:14px;margin:10px 0 0;line-height:1.4}.beltExplain p{margin-top:12px}
+#lab .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}#lab .tabs button:nth-child(n){grid-column:span 1}
+@media(max-width:1030px){.cellGrid{grid-template-columns:minmax(0,1fr)}#lab .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}#lab .tabs button:nth-child(n){grid-column:span 1}#lab #cell{padding:13px}}
+@media(max-width:790px){header .brand span{display:none}header nav{gap:13px}.pcbList{grid-template-columns:1fr}.cellIntro{font-size:16px}}
+@media(max-width:540px){header{flex-wrap:wrap;justify-content:center!important;padding:7px 7px;gap:5px}header nav{gap:12px}header nav a{font-size:13px}header .brand{display:none}.cellTools{gap:6px}.cellTools label{margin-left:0}#cell button{padding:8px}#lab #cell{padding:10px}#cell canvas#workcell{aspect-ratio:1.19}#phaseCell,#cell #cellView{top:5px;font-size:12px;padding:4px 6px}#phaseCell{left:5px}#cell #cellView{right:5px}.cellStats>div{padding:8px}.cellSignals>div{gap:4px}#cellAxes span{padding:4px;font-size:12px}}
+@media(max-width:365px){header nav{gap:8px}header nav a{font-size:12px}}
+#cell .rvView{border:1px solid #385364;overflow:hidden;border-radius:8px;background:#102834}
+#cell .rvHeader,#cell .rvLayers,.jointHead,.scopeLabel{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#cell .rvHeader{padding:8px 12px;color:#aec6d4;font-size:14px;border-bottom:1px solid #385364}
+#cell .rvHeader b,#cell #simClock,.jointHead b{color:#95dfeb;font:14px Consolas,monospace}
+#cell .rvHeader b{margin-left:4px;color:#f3faff}
+#cell #simClock{margin-left:auto}
+#cell .rvHeader button,#cell .rvHeader #cellView,#cell .zoomPair button{position:static;background:#163847;border:1px solid #416073;color:#e7f6fd;border-radius:4px;font:600 13px 'Segoe UI',sans-serif;padding:5px 10px}
+#cell .rvHeader button:hover,#cell .rvHeader #cellView:hover,#cell .zoomPair button:hover{background:#285069}
+#cell .cellStage{border-radius:0;background:#172933}
+#cell #workcell{touch-action:none;cursor:grab}
+#cell #workcell:active{cursor:grabbing}
+#cell #tfHUD{pointer-events:none;position:absolute;inset:0;display:block;width:100%;height:100%;border:0;border-radius:0;background:transparent}
+#cell #phaseCell,#cell #pathKey{position:absolute;color:#e8f9ff;background:#081a26e8;padding:5px 9px;border-radius:4px;border:1px solid #567781;font:600 13px/1.35 Consolas,monospace;pointer-events:none}
+#cell #pathKey{bottom:10px;right:10px}
+#cell #pathKey:before{content:'';border-top:2px dashed currentColor;display:inline-block;width:22px;vertical-align:middle;margin-right:7px}
+#cell .zoomPair{display:grid;position:absolute;right:10px;top:10px;gap:4px}
+#cell .zoomPair button{font:18px/1.2 monospace;padding:4px 8px;background:#0a202ce3}
+#cell .rvLayers{padding:10px 12px;gap:8px 20px;border-top:1px solid #385364}
+#cell .rvLayers label{display:flex;align-items:center;gap:6px;color:#deedf4;font:14px 'Segoe UI',sans-serif;cursor:pointer}
+#cell .rvLayers input{margin:0;width:15px;height:15px;cursor:pointer}
+#cell .jointHead,#cell .scopeLabel{justify-content:space-between;color:#a8c4d4;font-size:12px}
+#cell .jointHead{margin-top:14px}
+#cell #cellAxes{margin:6px 0}
+#cell #qHistory{width:100%;height:65px;display:block;border:0;border-radius:4px;background:#071921}
+#cell .scopeLabel{margin-top:3px}
+#cell [hidden]{display:none!important}
+@media(max-width:570px){
+ #cell .rvHeader{padding:6px;gap:6px;font-size:12px}
+ #cell .rvHeader b{font-size:12px}
+ #cell .rvHeader #cellView,#cell .rvHeader button{padding:5px 7px;font-size:12px}
+ #cell .rvLayers{display:grid;grid-template-columns:1fr 1fr;padding:9px;gap:9px}
+ #cell #phaseCell,#cell #pathKey{font-size:11px;padding:4px 5px}
+ #cell .zoomPair{right:5px;top:5px}
+ #cell #pathKey{right:5px;bottom:5px}
+ #cell #simClock{display:none}
+ #cell .rvHeader #cellView{margin-left:auto}
+}

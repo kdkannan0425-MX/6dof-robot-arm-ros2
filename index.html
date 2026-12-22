@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six-axis sorting cell | Dinesh Kannan K</title>
+<link rel="stylesheet" href="cell.css"></head><body>
+<main id="lab"><h1>Six-axis robotic sorting cell</h1>
+<article class="demo" id="cell" aria-label="Vision-guided pick and place">
+<div class="cellHeading"><h3>Vision-guided pick &amp; place</h3><span>ROS 2 Jazzy paths · Browser simulation</span></div>
+<p class="cellIntro">The camera checks each cap. The arm sends green caps to packing and other bottles to rework. Drag to orbit the cell or pause to inspect a pose.</p>
+<div class="cellGrid"><div>
+<div class="rvView">
+<div class="rvHeader"><span>Fixed frame <b>base_link</b></span><span id="simClock">00:00.0</span><button id="cellView">Top view</button><button id="camHome" title="Restore camera pose">Home</button></div>
+<div class="cellStage"><canvas id="workcell" width="1000" height="715" tabindex="0" aria-label="Six-axis sorting cell. Drag or use arrow keys to orbit. Plus and minus zoom. Home resets the view."></canvas>
+<canvas id="tfHUD" aria-hidden="true"></canvas>
+<span id="phaseCell">Feeding</span><div class="zoomPair"><button id="closer" aria-label="Zoom in">+</button><button id="farther" aria-label="Zoom out">−</button></div>
+<span id="pathKey">Tool path</span></div>
+<div class="rvLayers" role="group" aria-label="3D display layers">
+<label><input type="checkbox" id="showTF" checked> TF frames</label>
+<label><input type="checkbox" id="showPath" checked> Tool path</label>
+<label><input type="checkbox" id="showFOV" checked> Camera FOV</label>
+<label><input type="checkbox" id="showGrid" checked> Grid</label>
+</div></div>
+<div class="cellTools"><button id="cellPause">Pause</button><button id="cellReset">Reset</button><button id="cellBatch">Test 6 bottles</button><label><input type="checkbox" checked id="cellAuto"> Auto feed</label></div>
+<label class="cellSpeed">Belt setting <input type="range" min="80" max="360" step="10" value="210" id="cellSpeed"><output id="cellSet">210 mm/s</output></label>
+</div>
+<div class="cellSide">
+<div class="cellStats"><div>Inspected<b id="cellRead">0</b></div><div>Packed<b id="cellPack">0</b></div><div>Rework<b id="cellFail">0</b></div></div>
+<div class="cellVision"><canvas id="cellEye" width="200" height="156" aria-label="Last simulated overhead inspection, with detected centre"></canvas><div><small>Camera · Last frame</small><strong id="cellClass">Waiting</strong><span id="cellOffset">No measurement</span></div></div>
+<div class="cellSignals"><div>Belt speed <output id="cellVelocity"></output></div><div>Distance to pick <output id="cellRemain"></output></div><div>Gripper opening <output id="cellJaw"></output></div><div>Tool X / Y / Z · mm <output id="cellXYZ"></output></div></div>
+<div class="jointHead"><b>/joint_states</b><span>Simulated · degrees</span></div>
+<div id="cellAxes"></div>
+<canvas id="qHistory" width="640" height="130" aria-label="Last six simulation seconds of joint positions in degrees"></canvas>
+<div class="scopeLabel"><span>−6 s</span><span>Joint positions</span><span>Now</span></div>
+<h4>Queue a bottle</h4>
+<div class="cellParts"><button data-cap="Green">Green</button><button data-cap="Red">Red</button><button data-cap="Blue">Blue</button><button data-cap="Missing">No cap</button></div>
+<p id="cellNote" role="status">Try a missing cap or adjust the belt speed during a transfer.</p>
+</div></div>
+<details class="beltExplain"><summary>How the ROS 2 paths and camera work</summary>
+<p>I used the arm’s URDF and ROS 2 Jazzy’s <code>robot_state_publisher</code> to convert joint positions into link transforms on <code>/tf</code>. The display traces the gripper centre in <code>base_link</code> using 14 recorded paths. The path changes with the measured bottle offset and destination. The red, green and blue arrows show local X, Y and Z.</p>
+<p>The virtual camera finds each bottle’s centre and cap colour. An encoder tracks the bottle to the pickup point. Inverse kinematics keeps the gripper upright during transfer. Counts change when the fingers open over an output conveyor.</p>
+<p>The browser simulates joint states, camera images and encoder signals locally. The ROS 2 paths are precomputed. This demo has no live robot connection or contact-force simulation.</p></details></article>
+
+</main>
+<script src="three.min.js"></script>
+<script src="arc-model.js"></script>
+<script src="arm.js"></script>
+<script src="cell.js"></script>
+</body></html>
